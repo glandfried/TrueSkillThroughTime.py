@@ -2,7 +2,7 @@ import pandas as pd
 # sudo pip3 install trueskillthroughtime
 # import sys
 # sys.path.append('..')
-from trueskillthroughtime2 import *
+from trueskillthroughtime import *
 import time
 from datetime import datetime
 

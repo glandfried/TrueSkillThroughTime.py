@@ -24,6 +24,7 @@ Main classes:
 """
 
 import math
+import bisect # binary search
 
 inf = math.inf
 sqrt2 = math.sqrt(2)
@@ -924,7 +925,6 @@ class History(object):
             self.size += 1
             t = times[i_e]
             if t != last_time:
-                e = 0
                 self.btimes.append(t); self.batches.append([])
                 self.bresults.append([]); self.bweights.append([])
                 self.bskills.append({}); self.bobs.append([])
@@ -952,15 +952,14 @@ class History(object):
         last_t = self.btimes[-1] if self.btimes else 0
         times = list(range(last_t, len(composition) + last_t)) if not times else times
         for i in range(len(composition)):
+            self.size += 1
             t = times[i]
-            if t in self.batches:
-                i_b = self.batches.index(times[i])
-            else:
-                i_b = len(self.batches)
-                self.btimes.append(t); self.batches.append([])
-                self.bresults.append([]); self.bweights.append([])
-                self.bskills.append({}); self.bobs.append([])
-                self.bevidence.append([])
+            i_b = bisect.bisect_left(self.btimes, t)
+            if not (t in self.btimes):
+                self.btimes.insert(i_b, t); self.batches.insert(i_b, [])
+                self.bresults.insert(i_b, []); self.bweights.insert(i_b, [])
+                self.bskills.insert(i_b, {}); self.bobs.insert(i_b, [])
+                self.bevidence.insert(i_b, [])
             self.add_to_batch(i_b, i, composition, results, times, weights, obs)
 
     def add_to_batch(self, i_b, i, composition, results, times, weights, obs):
